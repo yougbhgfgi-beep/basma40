@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react'
+
+type Props = { active: boolean; reduced: boolean }
+type Particle = { id: number; x: number; y: number; tx: number; ty: number; color: string; delay: number; kind: 'dot' | 'star' }
+const COLORS = ['#F6E3C2', '#D8B076', '#DF97AD', '#FFFBF9', '#ECC5D0']
+
+export default function Fireworks({ active, reduced }: Props) {
+  const [bursts, setBursts] = useState<Particle[][]>([])
+
+  useEffect(() => {
+    if (!active || reduced) return
+    let wave = 0
+    const make = (): Particle[] => {
+      const cx = 15 + Math.random() * 70
+      const cy = 12 + Math.random() * 38
+      const n = 18 + Math.floor(Math.random() * 8)
+      return Array.from({ length: n }, (_, i) => {
+        const ang = (i / n) * Math.PI * 2 + Math.random() * 0.18
+        const dist = 40 + Math.random() * 75
+        return {
+          id: wave * 100 + i, x: cx, y: cy,
+          tx: cx + Math.cos(ang) * dist, ty: cy + Math.sin(ang) * dist + 8,
+          color: COLORS[(wave + i) % COLORS.length],
+          delay: Math.random() * 0.25,
+          kind: i % 4 === 0 ? 'star' : 'dot',
+        }
+      })
+    }
+    const spawn = () => { wave += 1; setBursts((prev) => [...prev.slice(-4), make()]) }
+    spawn()
+    const id = window.setInterval(spawn, 1300)
+    return () => clearInterval(id)
+  }, [active, reduced])
+
+  if (!active || reduced) return null
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {bursts.map((burst, bi) => (
+        <div key={bi} className="absolute inset-0">
+          {burst.map((p) => (
+            <span key={p.id} className="absolute" style={{
+              left: `${p.x}%`, top: `${p.y}%`, color: p.color, fontSize: p.kind === 'dot' ? 16 : 18,
+              animation: `refinedFirework 1.7s cubic-bezier(0.16, 1, 0.3, 1) ${p.delay}s forwards`,
+              ['--tx' as string]: `${p.tx - p.x}vw`, ['--ty' as string]: `${p.ty - p.y}vh`,
+            }}>{p.kind === 'star' ? '✦' : '•'}</span>
+          ))}
+        </div>
+      ))}
+      <style>{`@keyframes refinedFirework {
+        0% { transform: translate(0,0) scale(0.3); opacity: 0; }
+        15% { opacity: 0.95; }
+        100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+      }`}</style>
+    </div>
+  )
+}

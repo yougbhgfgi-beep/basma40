@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #FFF8F6;
+  --cream: #FFFBF9;
+  --blush: #FBE4EB;
+  --rose: #DF97AD;
+  --rose-deep: #C97A93;
+  --berry: #A63E5D;
+  --gold: #D8B076;
+  --sage: #C3A0AE;
+  --ink: #4A2436;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', sans-serif;
+  background: #FFF8F6;
+  color: #4A2436;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+input { font: inherit; color: inherit; }
+
+::selection { background: #F2CBD6; color: #4A2436; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FAE4EB; }
+::-webkit-scrollbar-thumb { background: #DF97AD; border-radius: 999px; border: 2px solid #FAE4EB; }
+::-webkit-scrollbar-thumb:hover { background: #C97A93; }
+
+@layer components {
+  .font-display { font-family: 'Tajawal', sans-serif; }
+  .font-cute { font-family: 'Amiri', serif; }
+  .font-hand { font-family: 'Aref Ruqaa', serif; }
+  .font-body { font-family: 'Tajawal', sans-serif; }
+
+  .tag-cute {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #A63E5D;
+    background: rgba(255, 251, 249, 0.92);
+    border: 1px solid #ECC5D0;
+    border-radius: 999px;
+    padding: 6px 18px;
+    display: inline-block;
+    box-shadow: 0 4px 16px rgba(166, 62, 93, 0.08);
+  }
+
+  .paper-card {
+    background: radial-gradient(ellipse at 50% 0%, #FFF2F6 0%, #FFFBF9 55%), #FFFBF9;
+    border: 1px solid #F0CED8;
+    border-radius: 24px;
+    box-shadow: 0 2px 8px rgba(74, 36, 54, 0.05), 0 20px 48px rgba(166, 62, 93, 0.12);
+  }
+
+  .btn-candy {
+    position: relative;
+    overflow: hidden;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #FFFBF9;
+    background: linear-gradient(180deg, #D97E9B 0%, #A63E5D 100%);
+    border: 1px solid rgba(255, 227, 194, 0.55);
+    border-radius: 999px;
+    padding: 13px 34px;
+    box-shadow: 0 10px 28px rgba(166, 62, 93, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .btn-candy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 243, 224, 0.32) 48%, transparent 66%);
+    transform: translateX(120%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+  .btn-candy:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(166, 62, 93, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3); background: linear-gradient(180deg, #E089A5 0%, #9D3553 100%); }
+  .btn-candy:hover::after { transform: translateX(-120%); }
+  .btn-candy:active { transform: translateY(1px); box-shadow: 0 6px 16px rgba(166, 62, 93, 0.24); }
+
+  .btn-mint {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 500;
+    color: #FFFBF9;
+    background: linear-gradient(180deg, #C97A93 0%, #A63E5D 100%);
+    border: 1px solid rgba(255, 227, 194, 0.5);
+    border-radius: 999px;
+    padding: 11px 26px;
+    box-shadow: 0 8px 22px rgba(166, 62, 93, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.25s ease;
+  }
+  .btn-mint:hover { transform: translateY(-2px); }
+  .btn-mint:active { transform: translateY(1px); }
+
+  .focus-cute:focus-visible,
+  .btn-candy:focus-visible,
+  .btn-mint:focus-visible {
+    outline: 2px solid #A63E5D;
+    outline-offset: 3px;
+  }
+
+  /* Delicate gold ribbon accent replacing washi tape */
+  .tape {
+    position: absolute;
+    width: 46px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D8B076, transparent);
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .snow-hat {
+    position: relative;
+  }
+  .snow-hat::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    right: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(216, 176, 118, 0.8), transparent);
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .polaroid-cute {
+    background: #FFFBF9;
+    padding: 10px 10px 20px 10px;
+    border: 1px solid #F0CED8;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(66, 52, 68, 0.04), 0 14px 30px rgba(66, 52, 68, 0.1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .polaroid-cute:hover {
+    transform: translateY(-5px) rotate(0deg) !important;
+    box-shadow: 0 6px 12px rgba(66, 52, 68, 0.06), 0 22px 42px rgba(66, 52, 68, 0.14);
+  }
+
+  .doodle-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D8B076, transparent);
+    opacity: 0.55;
+  }
+
+  .vignette-soft {
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(44, 22, 36, 0.32) 100%);
+  }
+
+  .candle-ambient {
+    background: radial-gradient(ellipse at 50% 24%, rgba(246, 227, 194, 0.16), transparent 62%),
+                radial-gradient(ellipse at 20% 80%, rgba(223, 151, 173, 0.16), transparent 55%);
+  }
+
+  .hairline-border {
+    border: 1px solid rgba(232, 213, 218, 0.65);
+  }
+
+  .section-pad {
+    padding: 64px 18px;
+  }
+  @media (min-width: 640px) {
+    .section-pad { padding: 96px 28px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* { -webkit-tap-highlight-color: rgba(163, 84, 104, 0.15); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
