@@ -101,7 +101,7 @@ export const siteConfig: SiteConfig = {
   },
 
   password: "حب",
-  passwordHint: "أجمل كلمة في الدنيا… ٣ حروف بس",
+  passwordHint: "أجمل كلمة في الدنيا… حرفين بس (حب أو love)",
 
   storyStartDate: "2023-12-25T00:00:00",
   newYearTargetDate: "2027-01-01T00:00:00",
@@ -186,45 +186,45 @@ export const siteConfig: SiteConfig = {
 
   memories: [
     {
-      src: "/memories/2aec4b5fcf16af51d1bee1e2ee1eddd7.jpg",
+      src: "./memories/2aec4b5fcf16af51d1bee1e2ee1eddd7.jpg",
       caption: "لحظةٌ أودّ أن لا تنتهي",
       note: "كل صورة معاك تُبقي قلبي دافئًا",
     },
     {
-      src: "/memories/2dbe4700976d2d57e15a00ba8c904119.jpg",
+      src: "./memories/2dbe4700976d2d57e15a00ba8c904119.jpg",
       caption: "ضحكتك… أجمل ما في الإطار",
       note: "تمنّيت أن أعيش هذه اللحظة مرتين",
     },
     {
-      src: "/memories/5a1499234a19ac0238e3a0567bf5b97f.jpg",
+      src: "./memories/5a1499234a19ac0238e3a0567bf5b97f.jpg",
       caption: "عندك أشعر بالبيت",
       note: "تفصيلة صغيرة منّا، محفوظة في القلب",
     },
     {
-      src: "/memories/66713ce60dde3a674b13122eca9bf077.jpg",
+      src: "./memories/66713ce60dde3a674b13122eca9bf077.jpg",
       caption: "في عالمنا الصغير",
       note: "الدنيا تهدأ حين أكون إلى جانبك",
     },
     {
-      src: "/memories/70f723584c484c949b1958f336c77e0b.jpg",
+      src: "./memories/70f723584c484c949b1958f336c77e0b.jpg",
       caption: "فصلٌ جميل من حكايتنا",
       note: "ذكرى أخرى تجعلني أبتسم",
     },
     {
-      src: "/memories/a982e09d997f0228b5910c72da146100.jpg",
+      src: "./memories/a982e09d997f0228b5910c72da146100.jpg",
       caption: "المفضّلة عندي",
       note: "سأختار هذه اللحظة معك مرةً تلو الأخرى",
     },
   ],
 
   video: {
-    src: "/media/video.mp4",
-    poster: "/memories/2dbe4700976d2d57e15a00ba8c904119.jpg",
+    src: "./media/video.mp4",
+    poster: "./memories/2dbe4700976d2d57e15a00ba8c904119.jpg",
     caption: "لحظات من عالمنا الصغير، كما كانت",
   },
 
   music: {
-    src: "/media/song.wav",
+    src: "./media/song.wav",
     title: "لحننا الصغير",
     artist: "اضغط لتشغيله معًا",
   },

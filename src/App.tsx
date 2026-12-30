@@ -18,7 +18,7 @@ import VideoSection from './components/VideoSection'
 import FinalGift from './components/FinalGift'
 import FloatingHeart from './components/FloatingHeart'
 import { HeartDivider } from './components/RomanticDecor'
-import { PineGarland, WaxSealHeart } from './components/FestiveDecor'
+import { ChristmasBells, PineGarland, WaxSealHeart } from './components/FestiveDecor'
 
 type Phase = 'loading' | 'gate' | 'world'
 
@@ -34,7 +34,6 @@ export default function App() {
 
   const [phase, setPhase] = useState<Phase>(initialPhase)
   const [entered, setEntered] = useState(false)
-  const [gateVisible, setGateVisible] = useState(cfg.sections.passwordGate)
 
   useEffect(() => {
     if (!cfg.sections.loading && cfg.sections.passwordGate) setPhase('gate')
@@ -46,20 +45,21 @@ export default function App() {
   }, [cfg.sections.passwordGate])
 
   const handleUnlock = useCallback(() => {
-    setGateVisible(false)
-    window.setTimeout(() => setPhase('world'), reduced ? 200 : 850)
-  }, [reduced])
+    setPhase('world')
+  }, [])
 
   const handleEnterWorld = useCallback(() => {
     setEntered(true)
     const el = document.getElementById('names-section')
-    if (el) window.setTimeout(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), 350)
+    if (el) {
+      window.setTimeout(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), 350)
+    }
   }, [reduced])
 
   const showWorld = phase === 'world'
 
   return (
-    <div dir="rtl" className="relative min-h-screen bg-[#FFF8F6] text-[#4A2436] overflow-x-hidden">
+    <div dir="rtl" className="relative min-h-screen bg-[#071B16] text-[#221418] overflow-x-hidden">
       <SnowSystem reduced={reduced} intensity={showWorld ? 'normal' : 'lush'} />
 
       <AnimatePresence>
@@ -69,7 +69,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {phase === 'gate' && cfg.sections.passwordGate && gateVisible && (
+        {phase === 'gate' && cfg.sections.passwordGate && (
           <PasswordGate key="gate" onUnlock={handleUnlock} reduced={reduced} />
         )}
       </AnimatePresence>
@@ -77,8 +77,8 @@ export default function App() {
       <motion.main
         aria-hidden={!showWorld}
         initial={false}
-        animate={{ opacity: showWorld ? 1 : 0, filter: showWorld ? 'blur(0px)' : 'blur(5px)' }}
-        transition={{ duration: reduced ? 0 : 1, ease: 'easeOut' }}
+        animate={{ opacity: showWorld ? 1 : 0 }}
+        transition={{ duration: reduced ? 0 : 0.7, ease: 'easeOut' }}
         className={showWorld ? 'relative' : 'relative pointer-events-none h-screen overflow-hidden'}
       >
         {cfg.sections.tree && <ChristmasTree reduced={reduced} />}
@@ -95,12 +95,13 @@ export default function App() {
         {cfg.sections.video && <VideoSection reduced={reduced} />}
         {cfg.sections.finalGift && <FinalGift reduced={reduced} />}
 
-        <footer className="relative z-10 pt-16 pb-12 px-6 text-center bg-[#FBE4EB] border-t border-[#ECC5D0] overflow-hidden">
-          <PineGarland className="absolute top-0 inset-x-0 w-full h-20 opacity-55 pointer-events-none" reduced={reduced} />
+        <footer className="relative z-10 pt-20 pb-14 px-6 text-center bg-gradient-to-b from-[#071B16] to-[#04120E] border-t border-[#D4A853]/40 overflow-hidden">
+          <PineGarland className="absolute top-0 inset-x-0 w-full h-24 opacity-80 pointer-events-none" reduced={reduced} />
+          <ChristmasBells className="w-14 h-11 mx-auto mb-3" />
           <WaxSealHeart className="mx-auto mb-4" />
-          <p className="font-hand text-3xl text-[#A63E5D] mb-2">كريسماس سعيد… بحبك دايمًا</p>
-          <HeartDivider className="max-w-[140px] mx-auto mb-3" />
-          <p className="font-body text-xs tracking-wide text-[#8A5C70]">صُنع بحب · {cfg.brandName}</p>
+          <p className="font-hand text-3xl text-[#F7E3AF] mb-3">كريسماس سعيد… بحبك دايمًا</p>
+          <HeartDivider className="max-w-[160px] mx-auto mb-4" />
+          <p className="font-display text-xs tracking-widest text-white/75">صُنع بحب · {cfg.brandName}</p>
         </footer>
       </motion.main>
 

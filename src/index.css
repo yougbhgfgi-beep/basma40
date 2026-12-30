@@ -3,15 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --ivory: #FFF8F6;
-  --cream: #FFFBF9;
-  --blush: #FBE4EB;
-  --rose: #DF97AD;
-  --rose-deep: #C97A93;
-  --berry: #A63E5D;
-  --gold: #D8B076;
-  --sage: #C3A0AE;
-  --ink: #4A2436;
+  --emerald-deep: #071B16;
+  --emerald-night: #0C2B23;
+  --pine: #144437;
+  --crimson: #8B1228;
+  --crimson-bright: #B81D38;
+  --gold: #D4A853;
+  --gold-light: #F7E3AF;
+  --ivory: #FFFDF8;
+  --frost: #EBF5FC;
+  --ink: #221418;
 }
 
 html { scroll-behavior: smooth; }
@@ -19,8 +20,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: 'Tajawal', sans-serif;
-  background: #FFF8F6;
-  color: #4A2436;
+  background: #071B16;
+  color: #221418;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -31,11 +32,11 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
 button:disabled { cursor: default; }
 input { font: inherit; color: inherit; }
 
-::selection { background: #F2CBD6; color: #4A2436; }
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #FAE4EB; }
-::-webkit-scrollbar-thumb { background: #DF97AD; border-radius: 999px; border: 2px solid #FAE4EB; }
-::-webkit-scrollbar-thumb:hover { background: #C97A93; }
+::selection { background: #F7E3AF; color: #221418; }
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #071B16; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #D4A853, #8B1228); border-radius: 999px; border: 2px solid #071B16; }
+::-webkit-scrollbar-thumb:hover { background: #F7E3AF; }
 
 @layer components {
   .font-display { font-family: 'Tajawal', sans-serif; }
@@ -46,90 +47,126 @@ input { font: inherit; color: inherit; }
   .tag-cute {
     font-family: 'Tajawal', sans-serif;
     font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: #A63E5D;
-    background: rgba(255, 251, 249, 0.92);
-    border: 1px solid #ECC5D0;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #8B1228;
+    background: linear-gradient(135deg, #FFFDF8 0%, #F7E3AF 100%);
+    border: 1.5px solid #D4A853;
     border-radius: 999px;
-    padding: 6px 18px;
-    display: inline-block;
-    box-shadow: 0 4px 16px rgba(166, 62, 93, 0.08);
+    padding: 6px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 20px rgba(212, 168, 83, 0.25), inset 0 1px 0 rgba(255,255,255,0.8);
   }
 
+  .tag-dark {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #F7E3AF;
+    background: rgba(12, 43, 35, 0.78);
+    border: 1.5px solid rgba(212, 168, 83, 0.7);
+    border-radius: 999px;
+    padding: 6px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Luxury Ivory & Gold Foil Card */
   .paper-card {
-    background: radial-gradient(ellipse at 50% 0%, #FFF2F6 0%, #FFFBF9 55%), #FFFBF9;
-    border: 1px solid #F0CED8;
-    border-radius: 24px;
-    box-shadow: 0 2px 8px rgba(74, 36, 54, 0.05), 0 20px 48px rgba(166, 62, 93, 0.12);
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #FFF8EC 65%, #FBF0D9 100%);
+    border: 2px solid #D4A853;
+    border-radius: 26px;
+    box-shadow:
+      0 4px 12px rgba(7, 27, 22, 0.08),
+      0 24px 60px rgba(7, 27, 22, 0.22),
+      inset 0 0 0 4px rgba(255, 255, 255, 0.75);
   }
 
+  /* Luxury Midnight Emerald Frosted Card */
+  .royal-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(16, 54, 43, 0.92) 0%, rgba(9, 31, 25, 0.96) 100%);
+    border: 1.5px solid rgba(212, 168, 83, 0.65);
+    border-radius: 26px;
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(247, 227, 175, 0.25);
+  }
+
+  /* Crimson Velvet & Gold Button */
   .btn-candy {
     position: relative;
     overflow: hidden;
     font-family: 'Tajawal', sans-serif;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 0.01em;
-    color: #FFFBF9;
-    background: linear-gradient(180deg, #D97E9B 0%, #A63E5D 100%);
-    border: 1px solid rgba(255, 227, 194, 0.55);
+    color: #FFFDF8;
+    background: linear-gradient(180deg, #C9203D 0%, #8B1228 65%, #6A0B1C 100%);
+    border: 1.5px solid #F7E3AF;
     border-radius: 999px;
-    padding: 13px 34px;
-    box-shadow: 0 10px 28px rgba(166, 62, 93, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    padding: 13px 36px;
+    box-shadow:
+      0 10px 28px rgba(139, 18, 40, 0.42),
+      0 0 0 3px rgba(212, 168, 83, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
   }
   .btn-candy::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 30%, rgba(255, 243, 224, 0.32) 48%, transparent 66%);
+    background: linear-gradient(105deg, transparent 28%, rgba(247, 227, 175, 0.45) 48%, transparent 68%);
     transform: translateX(120%);
     transition: transform 0.65s ease;
     pointer-events: none;
   }
-  .btn-candy:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(166, 62, 93, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3); background: linear-gradient(180deg, #E089A5 0%, #9D3553 100%); }
+  .btn-candy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(139, 18, 40, 0.5), 0 0 0 4px rgba(212, 168, 83, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    filter: brightness(1.06);
+  }
   .btn-candy:hover::after { transform: translateX(-120%); }
-  .btn-candy:active { transform: translateY(1px); box-shadow: 0 6px 16px rgba(166, 62, 93, 0.24); }
+  .btn-candy:active { transform: translateY(1px); }
 
-  .btn-mint {
+  /* Champagne Gold Button */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
     font-family: 'Tajawal', sans-serif;
-    font-weight: 500;
-    color: #FFFBF9;
-    background: linear-gradient(180deg, #C97A93 0%, #A63E5D 100%);
-    border: 1px solid rgba(255, 227, 194, 0.5);
+    font-weight: 700;
+    color: #221418;
+    background: linear-gradient(180deg, #FBF0C9 0%, #D4A853 100%);
+    border: 1.5px solid #FFFDF8;
     border-radius: 999px;
-    padding: 11px 26px;
-    box-shadow: 0 8px 22px rgba(166, 62, 93, 0.24);
+    padding: 12px 28px;
+    box-shadow: 0 10px 26px rgba(212, 168, 83, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .btn-mint:hover { transform: translateY(-2px); }
-  .btn-mint:active { transform: translateY(1px); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(212, 168, 83, 0.45); }
+  .btn-gold:active { transform: translateY(1px); }
 
   .focus-cute:focus-visible,
   .btn-candy:focus-visible,
-  .btn-mint:focus-visible {
-    outline: 2px solid #A63E5D;
+  .btn-gold:focus-visible {
+    outline: 2px solid #F7E3AF;
     outline-offset: 3px;
-  }
-
-  /* Delicate gold ribbon accent replacing washi tape */
-  .tape {
-    position: absolute;
-    width: 46px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #D8B076, transparent);
-    border-radius: 999px;
-    pointer-events: none;
-    z-index: 5;
   }
 
   .snow-hat {
@@ -138,52 +175,57 @@ input { font: inherit; color: inherit; }
   .snow-hat::before {
     content: '';
     position: absolute;
-    top: -1px;
-    right: 12%;
-    width: 76%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(216, 176, 118, 0.8), transparent);
+    top: -3px;
+    right: 8%;
+    width: 84%;
+    height: 6px;
+    background: radial-gradient(ellipse at center, #FFFFFF 0%, rgba(255,255,255,0.85) 55%, transparent 100%);
+    border-radius: 999px;
+    filter: drop-shadow(0 2px 4px rgba(188, 224, 247, 0.5));
     pointer-events: none;
     z-index: 6;
   }
 
   .polaroid-cute {
-    background: #FFFBF9;
-    padding: 10px 10px 20px 10px;
-    border: 1px solid #F0CED8;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(66, 52, 68, 0.04), 0 14px 30px rgba(66, 52, 68, 0.1);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EE 100%);
+    padding: 12px 12px 22px 12px;
+    border: 2px solid #D4A853;
+    border-radius: 12px;
+    box-shadow:
+      0 4px 10px rgba(7, 27, 22, 0.1),
+      0 18px 38px rgba(7, 27, 22, 0.22),
+      inset 0 0 0 3px rgba(247, 227, 175, 0.35);
     transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
   .polaroid-cute:hover {
-    transform: translateY(-5px) rotate(0deg) !important;
-    box-shadow: 0 6px 12px rgba(66, 52, 68, 0.06), 0 22px 42px rgba(66, 52, 68, 0.14);
+    transform: translateY(-6px) rotate(0deg) !important;
+    box-shadow:
+      0 10px 20px rgba(7, 27, 22, 0.14),
+      0 26px 52px rgba(212, 168, 83, 0.28);
   }
 
   .doodle-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #D8B076, transparent);
-    opacity: 0.55;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #D4A853, transparent);
+    opacity: 0.75;
   }
 
   .vignette-soft {
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(44, 22, 36, 0.32) 100%);
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(4, 15, 12, 0.55) 100%);
   }
 
   .candle-ambient {
-    background: radial-gradient(ellipse at 50% 24%, rgba(246, 227, 194, 0.16), transparent 62%),
-                radial-gradient(ellipse at 20% 80%, rgba(223, 151, 173, 0.16), transparent 55%);
-  }
-
-  .hairline-border {
-    border: 1px solid rgba(232, 213, 218, 0.65);
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(247, 227, 175, 0.16), transparent 60%),
+      radial-gradient(ellipse at 18% 78%, rgba(184, 29, 56, 0.14), transparent 55%),
+      radial-gradient(ellipse at 82% 72%, rgba(30, 94, 76, 0.22), transparent 55%);
   }
 
   .section-pad {
-    padding: 64px 18px;
+    padding: 72px 18px;
   }
   @media (min-width: 640px) {
-    .section-pad { padding: 96px 28px; }
+    .section-pad { padding: 104px 28px; }
   }
 }
 
@@ -196,5 +238,5 @@ input { font: inherit; color: inherit; }
   }
 }
 
-* { -webkit-tap-highlight-color: rgba(163, 84, 104, 0.15); }
+* { -webkit-tap-highlight-color: rgba(212, 168, 83, 0.2); }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }

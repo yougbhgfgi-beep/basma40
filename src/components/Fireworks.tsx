@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 
 type Props = { active: boolean; reduced: boolean }
-type Particle = { id: number; x: number; y: number; tx: number; ty: number; color: string; delay: number; kind: 'dot' | 'star' }
-const COLORS = ['#F6E3C2', '#D8B076', '#DF97AD', '#FFFBF9', '#ECC5D0']
+type Particle = { id: number; x: number; y: number; tx: number; ty: number; color: string; delay: number; glyph: string; size: number }
+const COLORS = ['#F7E3AF', '#D4A853', '#B81D38', '#FFFDF8', '#FFD166']
+const GLYPHS = ['•', '✦', '❄', '♥']
 
 export default function Fireworks({ active, reduced }: Props) {
   const [bursts, setBursts] = useState<Particle[][]>([])
@@ -13,16 +14,18 @@ export default function Fireworks({ active, reduced }: Props) {
     const make = (): Particle[] => {
       const cx = 15 + Math.random() * 70
       const cy = 12 + Math.random() * 38
-      const n = 18 + Math.floor(Math.random() * 8)
+      const n = 20 + Math.floor(Math.random() * 8)
       return Array.from({ length: n }, (_, i) => {
         const ang = (i / n) * Math.PI * 2 + Math.random() * 0.18
         const dist = 40 + Math.random() * 75
+        const glyph = i % 7 === 0 ? GLYPHS[3] : i % 5 === 0 ? GLYPHS[2] : i % 3 === 0 ? GLYPHS[1] : GLYPHS[0]
         return {
           id: wave * 100 + i, x: cx, y: cy,
           tx: cx + Math.cos(ang) * dist, ty: cy + Math.sin(ang) * dist + 8,
-          color: COLORS[(wave + i) % COLORS.length],
+          color: glyph === '♥' ? '#B81D38' : glyph === '❄' ? '#FFFDF8' : COLORS[(wave + i) % COLORS.length],
           delay: Math.random() * 0.25,
-          kind: i % 4 === 0 ? 'star' : 'dot',
+          glyph,
+          size: glyph === '•' ? 16 : 18,
         }
       })
     }
@@ -40,10 +43,10 @@ export default function Fireworks({ active, reduced }: Props) {
         <div key={bi} className="absolute inset-0">
           {burst.map((p) => (
             <span key={p.id} className="absolute" style={{
-              left: `${p.x}%`, top: `${p.y}%`, color: p.color, fontSize: p.kind === 'dot' ? 16 : 18,
+              left: `${p.x}%`, top: `${p.y}%`, color: p.color, fontSize: p.size,
               animation: `refinedFirework 1.7s cubic-bezier(0.16, 1, 0.3, 1) ${p.delay}s forwards`,
               ['--tx' as string]: `${p.tx - p.x}vw`, ['--ty' as string]: `${p.ty - p.y}vh`,
-            }}>{p.kind === 'star' ? '✦' : '•'}</span>
+            }}>{p.glyph}</span>
           ))}
         </div>
       ))}
