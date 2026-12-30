@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Gift, Heart, Sparkles, RotateCcw } from 'lucide-react'
+import { Gift, Heart, Sparkles, RotateCcw, ExternalLink } from 'lucide-react'
 import { siteConfig } from '../config'
 import Fireworks from './Fireworks'
 import { BokehGlow, HeartDivider, LoveSparkles } from './RomanticDecor'
@@ -120,6 +120,20 @@ export default function FinalGift({ reduced }: Props) {
                   <p className="relative font-cute text-2xl sm:text-3xl text-[#8B1228] mt-7" dir="auto">
                     {siteConfig.finalGift.closingLine}
                   </p>
+                  {siteConfig.companionLink?.url && (
+                    <div className="relative mt-7 flex justify-center">
+                      <a
+                        href={siteConfig.companionLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-gold text-sm focus-cute"
+                      >
+                        <Sparkles className="w-4 h-4" strokeWidth={1.6} />
+                        <span>{siteConfig.companionLink.label}</span>
+                        <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.6} />
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 <motion.div

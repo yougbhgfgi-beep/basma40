@@ -70,6 +70,10 @@ export type SiteConfig = {
     title: string;
     artist: string;
   };
+  companionLink?: {
+    label: string;
+    url: string;
+  };
 
   /** مفاتيح إظهار/إخفاء أي قسم */
   sections: {
@@ -93,6 +97,10 @@ export type SiteConfig = {
 export const siteConfig: SiteConfig = {
   brandName: "BASMA DESIGN",
   siteTitle: "حكايتنا في شتاء وردي",
+  companionLink: {
+    label: "مفاجأتنا التانية ✨",
+    url: "https://basma500.vercel.app/",
+  },
 
   couple: {
     herName: "بسمة",

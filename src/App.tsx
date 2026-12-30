@@ -17,6 +17,7 @@ import FootprintsTransition from './components/FootprintsTransition'
 import VideoSection from './components/VideoSection'
 import FinalGift from './components/FinalGift'
 import FloatingHeart from './components/FloatingHeart'
+import { ExternalLink, Sparkles } from 'lucide-react'
 import { HeartDivider } from './components/RomanticDecor'
 import { ChristmasBells, PineGarland, WaxSealHeart } from './components/FestiveDecor'
 
@@ -100,7 +101,21 @@ export default function App() {
           <ChristmasBells className="w-14 h-11 mx-auto mb-3" />
           <WaxSealHeart className="mx-auto mb-4" />
           <p className="font-hand text-3xl text-[#F7E3AF] mb-3">كريسماس سعيد… بحبك دايمًا</p>
-          <HeartDivider className="max-w-[160px] mx-auto mb-4" />
+          <HeartDivider className="max-w-[160px] mx-auto mb-5" />
+          {cfg.companionLink?.url && (
+            <div className="mb-6 flex justify-center">
+              <a
+                href={cfg.companionLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold text-sm focus-cute"
+              >
+                <Sparkles className="w-4 h-4" strokeWidth={1.6} />
+                <span>{cfg.companionLink.label}</span>
+                <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.6} />
+              </a>
+            </div>
+          )}
           <p className="font-display text-xs tracking-widest text-white/75">صُنع بحب · {cfg.brandName}</p>
         </footer>
       </motion.main>
