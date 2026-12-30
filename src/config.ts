@@ -233,8 +233,8 @@ export const siteConfig: SiteConfig = {
 
   music: {
     src: "./media/song.wav",
-    title: "لحننا الصغير",
-    artist: "اضغط لتشغيله معًا",
+    title: "ليلة الكريسماس الهادئة — صندوق الموسيقى",
+    artist: "عزف كريسماس خاص لحكايتنا ♥",
   },
 
   sections: {
